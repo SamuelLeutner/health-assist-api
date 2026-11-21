@@ -13,8 +13,8 @@ DOCUMENTED_OPERATIONS = {
     ("post", "/auth/token"),
     ("post", "/predict/"),
     ("get", "/predict/{log_id}"),
+    ("post", "/classify"),
 }
-
 
 @pytest.mark.parametrize("path", ["/health", "/predict/1"], ids=["ok", "error-401"])
 def test_security_headers_are_present_on_every_response(
@@ -49,7 +49,11 @@ def test_openapi_documents_every_endpoint_with_input_and_output_schemas(
         success = operation["responses"]["200"]["content"]["application/json"]
         assert "schema" in success, f"{method.upper()} {path} sem schema de saída"
 
-    for method, path in {("post", "/auth/token"), ("post", "/predict/")}:
+    for method, path in {
+        ("post", "/auth/token"),
+        ("post", "/predict/"),
+        ("post", "/classify"),
+    }:
         assert "requestBody" in spec["paths"][path][method], (
             f"{method.upper()} {path} sem schema de entrada"
         )

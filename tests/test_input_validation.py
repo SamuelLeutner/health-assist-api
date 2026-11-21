@@ -78,3 +78,8 @@ def test_login_rejects_form_without_password(client: TestClient):
     response = client.post("/auth/token", data={"username": "alice"})
 
     assert response.status_code == 422
+    
+    
+def test_classify_requires_jwt(client: TestClient):
+    response = client.post("/classify", json={"text": "dor de cabeça forte"})
+    assert response.status_code == 401

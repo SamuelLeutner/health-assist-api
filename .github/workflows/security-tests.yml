@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   test:
+    env:
+      MODEL_SHA256: ${{ secrets.MODEL_SHA256 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
