@@ -110,6 +110,12 @@ cp .env-example .env
 
 A variável `SECRET_KEY` deve utilizar uma chave forte e secreta.
 
+Para gerar a chave para teste pode executar esse comando e colar a saida na variavel `SECRET_KEY` na env
+
+```bash
+python3 -c "import secrets; print(secrets.token_hex(32))"
+```
+
 `CORS_ORIGINS` aceita uma lista separada por vírgula das origens de front-end permitidas.
 
 ### 4. Popular o banco
