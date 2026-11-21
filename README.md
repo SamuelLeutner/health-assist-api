@@ -40,6 +40,12 @@ healthassist-api/
 │
 ├── notebooks/
 │   └── health-assist.ipynb
+│   └── tp-2-health_assist.ipynb
+│   └── tp_3_health_assist.ipynb
+│   └── tp_4_health_assist.ipynb
+│
+├── modelo/
+│   └── modelo.pkl
 │
 ├── tests/
 │   ├── conftest.py
