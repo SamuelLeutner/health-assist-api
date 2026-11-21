@@ -11,13 +11,14 @@ from app.database import init_db
 from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.routers import auth, health, predict
 from app.security.rate_limit import limiter
-
+from app.ml.classifier import load_classifier
+from app.routers import auth, classify, health, predict
 
 @asynccontextmanager
-async def lifespan(_: FastAPI):
+async def lifespan(app: FastAPI):
     init_db()
+    app.state.classifier = load_classifier()
     yield
-
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -46,3 +47,4 @@ app.add_middleware(SlowAPIMiddleware)
 app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(predict.router)
+app.include_router(classify.router)
