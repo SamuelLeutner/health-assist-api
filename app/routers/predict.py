@@ -43,23 +43,26 @@ def predict_triage(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    triage_category = "Urgência Moderada"
+    clf = request.app.state.classifier
+    probas = clf.predict_proba([payload.symptoms_description])[0]
+    classes = [str(c) for c in clf.classes_]
+    best = int(probas.argmax())
+    intent = classes[best]
+    confidence = round(float(probas[best]), 4)
 
-    db_log = PredictionLog(
+    db.add(PredictionLog(
         user_id=current_user.id,
         input_data=payload.symptoms_description,
-        prediction_result=triage_category,
-    )
-    db.add(db_log)
+        prediction_result=intent,
+    ))
     db.commit()
 
     return PredictResponse(
         status="success",
-        triage_category=triage_category,
-        confidence=0.95,
-        message="Predição realizada com sucesso.",
+        triage_category=intent,
+        confidence=confidence,
+        message="Classificação realizada com o modelo treinado.",
     )
-
 
 @router.get(
     "/{log_id}",
