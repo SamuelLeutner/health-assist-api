@@ -9,7 +9,7 @@ Servir como backend seguro para triagem médica automatizada, priorizando o cump
 ## Estrutura de Diretórios
 
 ```text
-healthassist-api/
+health-assist-api/
 │
 ├── app/
 │   ├── config.py
@@ -17,26 +17,46 @@ healthassist-api/
 │   ├── main.py
 │   ├── seed.py
 │   │
+│   ├── agent/
+│   │   ├── health_agent.py         # OpenAI Agents SDK + Gemini
+│   │   │                           # Agent, Runner.run e function_tool
+│   │   │                           # tool_choice e tool_use_behavior
+│   │   │                           # Login JWT e seleção de conversas
+│   │   └── conversas.db            # Memória persistente (SQLiteSession)
+│   │
+│   ├── ml/
+│   │   └── classifier.py           # Carregamento do modelo ML
+│   │                               # Joblib e validação SHA256
+│   │
 │   ├── middleware/
-│   │   └── security_headers.py      # HSTS, X-Frame-Options,
-│   │                                # X-Content-Type-Options, CSP
+│   │   └── security_headers.py     # HSTS, X-Frame-Options,
+│   │                               # X-Content-Type-Options e CSP
 │   │
 │   ├── models/
-│   │   ├── user.py                  # SQLModel
-│   │   └── prediction_log.py        # SQLModel
+│   │   ├── user.py                 # Usuários (SQLModel)
+│   │   ├── prediction_log.py       # Histórico de predições
+│   │   └── conversation.py         # Conversas vinculadas ao usuário
 │   │
 │   ├── routers/
-│   │   ├── auth.py                  # /auth/token (rate limited)
-│   │   ├── health.py
-│   │   └── predict.py               # POST / e GET /{id}
+│   │   ├── auth.py                 # POST /auth/token
+│   │   ├── health.py               # Verificação de saúde da API
+│   │   ├── predict.py              # Predição e registros
+│   │   ├── classify.py             # POST /classify
+│   │   ├── conversations.py        # Criar, listar, pesquisar
+│   │   │                           # e recuperar conversas
+│   │   └── faq.py                  # GET /faq/{categoria}
 │   │
 │   ├── schemas/
 │   │   ├── auth.py
-│   │   └── predict.py               # extra="forbid"
+│   │   └── predict.py              # Validação Pydantic
+│   │                               # extra="forbid"
 │   │
 │   └── security/
-│       ├── jwt.py
-│       └── rate_limit.py
+│       ├── jwt.py                  # Autenticação e autorização JWT
+│       └── rate_limit.py           # Limitação de requisições
+│
+├── modelo/
+│   └── modelo.pkl                  # Pipeline TF-IDF + classificador
 │
 ├── notebooks/
 │   └── health-assist.ipynb
@@ -81,7 +101,6 @@ healthassist-api/
 │   └── tamanho-das-respostas.png
 │
 ├── README.md
-├── EDA.md
 └── requirements.txt
 ```
 
