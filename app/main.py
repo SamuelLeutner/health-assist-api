@@ -9,10 +9,9 @@ from slowapi.middleware import SlowAPIMiddleware
 from app.config import settings
 from app.database import init_db
 from app.middleware.security_headers import SecurityHeadersMiddleware
-from app.routers import auth, health, predict
 from app.security.rate_limit import limiter
 from app.ml.classifier import load_classifier
-from app.routers import auth, classify, health, predict
+from app.routers import auth, health, predict, conversations, classify, faq
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -46,5 +45,7 @@ app.add_middleware(SlowAPIMiddleware)
 
 app.include_router(health.router)
 app.include_router(auth.router)
+app.include_router(faq.router)
 app.include_router(predict.router)
 app.include_router(classify.router)
+app.include_router(conversations.router)
